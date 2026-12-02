@@ -1,0 +1,5 @@
+define square
+    copy top multiply
+end definition
+
+7 square print top
