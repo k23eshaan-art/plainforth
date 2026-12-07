@@ -1,0 +1,10 @@
+\ The same PlainForth operations written with English aliases.
+define square
+    copy top multiply
+end definition
+
+7 square print top
+7 3 divide print top
+-7 3 divide print top
+7 -3 divide print top
+-7 -3 divide print top

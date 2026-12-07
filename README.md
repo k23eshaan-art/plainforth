@@ -53,8 +53,33 @@ This first version implements signed integer arithmetic, nested decisions, named
 
 PlainForth is an experimental Forth subset. Loops, memory words, native machine-code output and ANS Forth conformance are outside this version.
 
+## Try the signed-division demo
+
+Run the traditional Forth example and its PlainForth English equivalent:
+
+```text
+python plainforth.py examples/signed_division.fs
+python plainforth.py examples/signed_division.pf
+```
+
+Both print the same five lines, beginning with `49` from squaring `7`. The remaining lines are the integer quotients `2`, `-2`, `-2`, and `2`.
+
+If you have Gforth 0.7 or later, run the same traditional example and then the Gforth example with explicit division operators:
+
+```text
+gforth examples/signed_division.fs -e bye
+gforth examples/gforth_explicit_division.fs -e bye
+```
+
+Gforth's default `/` uses floored division, which rounds toward negative infinity. PlainForth truncates toward zero. For example, `-7 3 /` yields `-3` in Gforth and `-2` in PlainForth. The explicit Gforth example uses `SM/REM` for symmetric division and `FM/MOD` for floored division. See the [Gforth integer division manual](https://gforth.org/manual/1.0/Integer-division.html) for details.
+
 ## Tests
 
-```bat
-py -3 -m unittest -v
+```text
+python -m unittest -v
+python check_examples.py
 ```
+
+To compare the same examples with Gforth, run `python check_examples.py --gforth`. On Windows, substitute `py -3` if that is how you launch Python.
+
+To cite a specific release, use the metadata in [CITATION.cff](CITATION.cff) and include the version you used.
