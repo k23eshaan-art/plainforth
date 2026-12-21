@@ -1,8 +1,10 @@
-# PlainForth
+# PlainForth · Original compiler and interpreter
 
-A small Forth compiler and interpreter that lets you mix plain English phrases with traditional Forth words. Both compile to the same stack based bytecode.
+**Eshaan Kumar** · Python 3.9+ · Standard library · [Compiler and VM](plainforth.py) · [Tests](test_plainforth.py)
 
-Written in Python for Windows, Linux and macOS. Python 3.9+ is required. No packages to install.
+**[PlainForth 2.0](https://github.com/k23eshaan-art/PLAINFORTH-v2.0)** adds a circular stack, an instruction tracer, loops, graph algorithms and an experimental x86 target. This first release keeps the compiler and interpreter in one Python file so you can trace a definition from source to execution.
+
+## One word, two spellings
 
 ```forth
 define square
@@ -14,14 +16,19 @@ end definition
 
 This prints **49**. The equivalent Forth definition is `: square dup * ;`. The input 7 becomes 7 7 after copying, then 49 after multiplication. Both spellings can appear in the same definition.
 
-## Run from cmd.exe
+The [equivalence test](test_plainforth.py) compares the compiled dictionaries. A separate rollback test pushes 9, runs failing submissions and checks that the stack still contains 9 and the dictionary is unchanged.
 
-```bat
-py -3 plainforth.py examples\square.pf
-py -3 plainforth.py
+## Run the example and tests
+
+From the repository root on Windows, Linux or macOS, use `python`, `python3` or `py -3` as appropriate.
+
+```sh
+python plainforth.py examples/square.pf
+python -m unittest -v
+python plainforth.py
 ```
 
-On systems with a `python3` command, use `python3 plainforth.py examples/square.pf`. At the interactive prompt, define a word and enter `:see square` to inspect its instructions. Use `:cancel` to discard unfinished input and `:quit` to exit.
+All six tests passed in a local Windows run with Python 3.13. The final command opens the interactive prompt. Define a word and enter `:see square` to inspect its instructions. Use `:cancel` to discard unfinished input and `:quit` to exit.
 
 ## Vocabulary
 
@@ -53,8 +60,6 @@ This first version implements signed integer arithmetic, nested decisions, named
 
 PlainForth is an experimental Forth subset. Loops, memory words, native machine-code output and ANS Forth conformance are outside this version.
 
-## Tests
+## Related work
 
-```bat
-py -3 -m unittest -v
-```
+[PlainForth 2.0](https://github.com/k23eshaan-art/PLAINFORTH-v2.0) · [Algorithms and event data](https://github.com/k23eshaan-art/General-Research) · [Quantitative research](https://github.com/k23eshaan-art/quant-research)
