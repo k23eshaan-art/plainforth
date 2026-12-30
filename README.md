@@ -1,6 +1,6 @@
 # PlainForth · Original compiler and interpreter
 
-**Eshaan Kumar** · Python 3.9+ · Standard library · [Compiler and VM](plainforth.py) · [Tests](test_plainforth.py)
+**Eshaan Kumar** · [Research portfolio](https://k23eshaan-art.github.io/quant-research/) · Python 3.9+ · Standard library · [Compiler and VM](plainforth.py) · [Tests](test_plainforth.py)
 
 **[PlainForth 2.0](https://github.com/k23eshaan-art/PLAINFORTH-v2.0)** adds a circular stack, an instruction tracer, loops, graph algorithms and an experimental x86 target. This first release keeps the compiler and interpreter in one Python file so you can trace a definition from source to execution.
 
